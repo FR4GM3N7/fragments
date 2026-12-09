@@ -1,0 +1,20 @@
+:root {
+  /* Fluid font scaling: 14px at 320px viewport up to 20px at 1440px viewport */
+  --fluid-body: clamp(0.875rem, 0.7321rem + 0.7143vw, 1.25rem);
+  
+  /* Headline fluid scaling: 28px at 320px viewport up to 56px at 1440px */
+  --fluid-h1: clamp(1.75rem, 1.15rem + 3.0vw, 3.5rem);
+  
+  /* CRT Phosphor Glow tokens */
+  --crt-glow-spread: clamp(4px, 0.5vw, 12px);
+}
+
+body {
+  font-size: var(--fluid-body);
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: var(--fluid-h1);
+  letter-spacing: -0.03em;
+}
