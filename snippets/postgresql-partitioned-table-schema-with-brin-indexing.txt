@@ -1,0 +1,10 @@
+CREATE TABLE telemetry_events (
+    event_id UUID DEFAULT gen_random_uuid(),
+    device_id VARCHAR(64) NOT NULL,
+    metric_value DOUBLE PRECISION NOT NULL,
+    recorded_at TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (recorded_at, event_id)
+) PARTITION BY RANGE (recorded_at);
+
+CREATE INDEX idx_telemetry_brin ON telemetry_events USING brin (recorded_at);
+CREATE INDEX idx_device_hash ON telemetry_events (device_id);
