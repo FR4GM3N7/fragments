@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Locate folders and list them by size
+folders=$(find . -maxdepth 1 -type d | xargs du -sh | sort -hr)
+
+# Display indexed folders
+index=1
+declare -A folder_map
+while IFS= read -r line; do
+    size=$(echo $line | awk '{print $1}')
+    path=$(echo $line | awk '{print $2}')
+    echo "[$index] $size $path"
+    folder_map[$index]="$path"
+    ((index++))
+done <<< "$folders"
+
+# Get user input
+read -p "Enter folder index to list contents (or 'q' to quit): " choice
+
+# Display folder contents based on user input
+while [[ $choice != 'q' ]]; do
+    if [[ ${folder_map[$choice]+_} ]]; then
+        echo "Listing contents of ${folder_map[$choice]}..."
+        ls -la ${folder_map[$choice]}
+    else
+        echo "Invalid index. Please try again.""
+    fi
+    read -p "Enter folder index to list contents (or 'q' to quit): " choice
+done
+
+echo "Exiting..."
