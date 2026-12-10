@@ -1,0 +1,12 @@
+-- Open or attach encrypted cryptographic vault
+PRAGMA key = "x'2DD29CA851E3B39A85501B057C0DC754323E7CE7F7132104F3D6F2C2DF5C26F8'";
+PRAGMA cipher_page_size = 4096;
+PRAGMA kdf_iter = 256000;
+PRAGMA cipher_hmac_algorithm = HMAC_SHA512;
+PRAGMA cipher_default_kdf_algorithm = PBKDF2_HMAC_SHA512;
+
+-- Direct transient memory and WAL journals into RAM rather than disk
+PRAGMA journal_mode = WAL;
+PRAGMA temp_store = MEMORY;
+PRAGMA synchronous = NORMAL;
+PRAGMA secure_delete = FAST;
